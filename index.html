@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 (content) AND MIT (code) -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>中本聪档案 · zhongbencong.com</title>
+<meta name="description" content="中本聪（Satoshi Nakamoto）公开资料存档：早期邮件记录、BitcoinTalk 论坛言论、比特币白皮书。非商业公益存档，无广告。" />
+<link rel="stylesheet" href="assets/style.css?v=20261212t" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+</head>
+<body data-title-en="Satoshi Nakamoto Archive · zhongbencong.com" data-desc-en="A public archive of Satoshi Nakamoto: early emails, BitcoinTalk forum posts and the Bitcoin whitepaper. Non-commercial, no advertising.">
+
+<header class="site-nav">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span data-i18n-html="brand">中本聪档案</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active" data-i18n="nav.home">首页</a>
+      <a href="emails.html" data-i18n="nav.emails">邮件记录</a>
+      <a href="posts.html" data-i18n="nav.posts">论坛言论</a>
+      <a href="whitepaper.html" data-i18n="nav.whitepaper">比特币白皮书</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1 data-i18n="home.hero.name">中本聪</h1>
+      <p class="lede" data-i18n="home.hero.lede">
+        他给世界留下了一篇九页的白皮书、数百封邮件与论坛发言，以及一个运行至今无人能撼动的
+        点对点电子现金系统——然后消失了。本站整理其全部公开文字遗产，供研究查阅。
+      </p>
+      <div class="meta-chips">
+        <span class="chip" data-i18n-html="home.chip1"><b>2008.10.31</b>　首次公开发表白皮书</span>
+        <span class="chip" data-i18n-html="home.chip2"><b>2009.01.03</b>　挖出创世区块</span>
+        <span class="chip" data-i18n-html="home.chip3"><b>2010.12.12</b>　发布最后一帖后隐退</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三大板块 -->
+  <section class="section">
+    <div class="container">
+      <div class="portal-grid">
+        <a class="portal" href="emails.html">
+          <div class="p-num" data-i18n="num.doc1">档案 01 / 邮件列表</div>
+          <h3 data-i18n="home.p1.title">早期邮件记录</h3>
+          <p data-i18n="home.p1.desc">2008–2010 年间在 metzdowd 密码学邮件列表、bitcoin-list 与 P2P Foundation 的往来信件：从「Bitcoin P2P e-cash paper」的第一封信，到 v0.1 发布公告，再到关于信任与银行体系的自白。</p>
+          <div class="p-foot"><span data-i18n="home.p1.foot">44 封 · 全量收录</span><span class="go" data-i18n="home.go">进入 →</span></div>
+        </a>
+        <a class="portal" href="posts.html">
+          <div class="p-num" data-i18n="num.doc2">档案 02 / 论坛</div>
+          <h3 data-i18n="home.p2.title">Bitcointalk 论坛言论</h3>
+          <p data-i18n="home.p2.desc">中本聪在 Bitcoin 论坛（bitcointalk 前身）的全部帖子完整收录：论坛开版帖、挖矿难度讨论、可扩展性预判、托管交易设计，以及 2010 年 12 月 12 日的最后一帖。</p>
+          <div class="p-foot"><span data-i18n="home.p2.foot">543 条 · 全量收录</span><span class="go" data-i18n="home.go">进入 →</span></div>
+        </a>
+        <a class="portal" href="whitepaper.html">
+          <div class="p-num" data-i18n="num.doc3">档案 03 / 白皮书</div>
+          <h3 data-i18n="home.p3.title">比特币白皮书</h3>
+          <p data-i18n="home.p3.desc">《Bitcoin: A Peer-to-Peer Electronic Cash System》中文全译与原版对照入口。九页纸定义了时间戳服务器、工作量证明、最长链原则与激励机制，是理解一切的原点。</p>
+          <div class="p-foot"><span data-i18n="home.p3.foot">全文 9 页 · 12 节</span><span class="go" data-i18n="home.go">进入 →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 名言轮播 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="num" data-i18n="num.quotes">语录 · 原文摘录</div>
+        <h2 data-i18n="home.quotes.title">他说过的话</h2>
+        <p data-i18n="home.quotes.desc">摘自其公开邮件与论坛发言，中文为译者所译，原文均可在本站各栏目中溯源。</p>
+      </div>
+      <div class="quote-box" id="quoteBox">
+        <div class="q" id="quoteText"></div>
+        <div class="q-src" id="quoteSrc"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 佚名之谜 -->
+  <section class="section">
+    <div class="container">
+      <div class="mystery">
+        <h3 data-i18n="home.mystery.title">一个真实存在、又拒绝被找到的人</h3>
+        <p data-i18n="home.mystery.p1">2008 年 10 月 31 日，署名「Satoshi Nakamoto」的邮件出现在 metzdowd 密码学邮件列表上。此后两年多，他以极其克制的言辞完成了比特币的设计、实现、辩护与运维——写代码、回邮件、修漏洞、协调社区，然后于 2010 年 12 月悄然淡出，将源码托付给社区。</p>
+        <p data-i18n="home.mystery.p2">他的邮件和帖子不谈身份、不谈动机，几乎只谈技术与机制。正是这种「只留下作品、不留个人信息」的姿态，让「中本聪是谁」成为互联网时代最著名的悬案之一。本站无意猜测其身份，只呈现他亲自写下的文字。</p>
+        <p style="margin-top:14px"><span class="tag" data-i18n="home.mystery.tag">本站立场</span>&nbsp;<span style="color:var(--text-dim)" data-i18n="home.mystery.stance">档案存档 · 不代言 · 不炒作 · 不构成任何投资建议</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 时间线 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="num" data-i18n="num.timeline">大事记 · 2007 – 2011</div>
+        <h2 data-i18n="home.timeline.title">大事记</h2>
+      </div>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl1.date">2007 年前后</div>
+          <div class="t-title" data-i18n="home.tl1.title">白皮书成文</div>
+          <div class="t-desc" data-i18n="home.tl1.desc">中本聪自述：白皮书写作早于实现，代码开发始于 2007 年。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl2.date">2008.08.21</div>
+          <div class="t-title" data-i18n="home.tl2.title">私信 Wei Dai 与 Adam Back</div>
+          <div class="t-desc" data-i18n="home.tl2.desc">以邮件告知 b-money 提案作者 Wei Dai 与 Hashcash 发明人 Adam Back：论文引用了他们的工作，一个去中心化电子现金系统即将问世。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl3.date">2008.10.31</div>
+          <div class="t-title" data-i18n="home.tl3.title">《Bitcoin P2P e-cash paper》</div>
+          <div class="t-desc" data-i18n="home.tl3.desc">在 metzdowd 密码学邮件列表公开发表白皮书，宣告一个「完全点对点、无需可信第三方」的电子现金系统。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl4.date">2009.01.03</div>
+          <div class="t-title" data-i18n="home.tl4.title">创世区块</div>
+          <div class="t-desc" data-i18n-html="home.tl4.desc">挖出比特币创世区块（高度 0），区块中刻下当日《泰晤士报》头版标题：<i>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks</i>。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl5.date">2009.01.08</div>
+          <div class="t-title" data-i18n="home.tl5.title">Bitcoin v0.1 发布</div>
+          <div class="t-desc" data-i18n="home.tl5.desc">向密码学邮件列表发布第一个可运行客户端（Windows 版，含 C++ 源码），宣告总量 2100 万枚、每四年减半的发行规则。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl6.date">2009.11.22</div>
+          <div class="t-title" data-i18n="home.tl6.title">论坛开版</div>
+          <div class="t-desc" data-i18n="home.tl6.desc">开设 Bitcoin 官方论坛（bitcointalk 前身），将早期邮件列表讨论迁移至论坛，社区开始成型。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl7.date">2010.07 – 2010.08</div>
+          <div class="t-title" data-i18n="home.tl7.title">捍卫与运维</div>
+          <div class="t-desc" data-i18n="home.tl7.desc">回应可扩展性质疑（Visa 数据对比）、修复区块溢出漏洞、设计托管交易（Escrow），主导比特币最关键的危机处理。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl8.date">2010.12.12</div>
+          <div class="t-title" data-i18n="home.tl8.title">最后一帖</div>
+          <div class="t-desc" data-i18n="home.tl8.desc">在论坛留下最后一条公开帖子后停止活动；2011 年 4 月在给开发者 Mike Hearn 的邮件中说「我已经转向别的事情了」，此后再无公开信件。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <div class="f-note" data-i18n="footer.note">资料来源：Satoshi Nakamoto Institute（satoshi.nakamotoinstitute.org）、metzdowd 密码学邮件列表、bitcoin-list、bitcointalk.org 公开存档。中文译文为站内译者所译，仅供参考，以原文为准。</div>
+      </div>
+    </div>
+    <div class="disclaimer" data-i18n-html="footer.disclaimer">
+      <b>非商用声明：</b>本网站为非营利性公开资料存档项目，不含任何广告、会员、付费或交易功能；不推荐、不引导任何虚拟货币交易或投资行为；页面内容仅为历史文献与学术研究用途，不构成任何投资建议。本声明仅描述本站的运营方式，不构成对 CC BY-SA 4.0 所授予权利的任何额外限制。
+    </div>
+    <div class="license-note" data-i18n-html="footer.license">
+      <b>版权与许可（CC BY-SA 4.0）：</b>本站收录的<b>公开</b>邮件、论坛帖与白皮书原文，整理来源为 <a href="https://satoshi.nakamotoinstitute.org/" target="_blank" rel="noopener">Satoshi Nakamoto Institute</a>，依 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" target="_blank" rel="license noopener">知识共享 署名-相同方式共享 4.0 国际许可协议</a>使用；原文作者为中本聪（Satoshi Nakamoto）。本站对内容做了重新排版、时间戳补全与中文翻译，这些新增部分同样以 CC BY-SA 4.0 发布。另有 <b>5 封私信补遗</b>，来源为 COPA v. Wright 案庭审证据、Bitcoin Magazine（2024-02-23）与公开转录存档，不在 SNI 收录内，其权利状态以各自原始出处为准，本站不对其另行主张或授予许可。部分作品可能适用其他许可，正式引用请以原始出处为准。本站为独立的第三方资料存档项目，与 Satoshi Nakamoto Institute 无隶属关系。
+    </div>
+    <div class="contact-line" data-i18n-html="footer.contact">
+      <b>联系与纠错：</b>内容授权、版权投诉或事实错误，请发邮件至 <a href="mailto:zhongbencong.com@gmail.com">zhongbencong.com@gmail.com</a>（非商用邮箱，仅处理本站内容相关事宜）。
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" title="回到顶部" data-i18n-title="toTop">↑</button>
+<script src="assets/i18n.js?v=20261212t"></script>
+<script src="assets/script.js?v=20261212t"></script>
+</body>
+</html>

@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>中本聪档案 · zhongbencong.com</title>
+<meta name="description" content="中本聪（Satoshi Nakamoto）公开资料存档：早期邮件记录、BitcoinTalk 论坛言论、比特币白皮书。非商业公益存档，无广告。" />
+<style>
+/* ============================================================
+   中本聪档案 · zhongbencong.com
+   设计系统：暗色数字档案风
+   主色：琥珀橙 #f7931a（通用强调色，非品牌标识） ｜ 背景 #0b0e14 ｜ 强调纸白
+   ============================================================ */
+
+:root {
+  --bg: #0b0e14;
+  --bg-soft: #11151f;
+  --panel: #141926;
+  --panel-2: #1a2030;
+  --line: #232b3d;
+  --line-soft: #1c2333;
+  --text: #e8eaf0;
+  --text-dim: #9aa3b5;
+  --text-faint: #6b7488;
+  --accent: #f7931a;
+  --accent-soft: rgba(247, 147, 26, 0.12);
+  --accent-line: rgba(247, 147, 26, 0.35);
+  --green: #3fb950;
+  --red: #f85149;
+  --serif: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo,
+    Consolas, monospace;
+  --radius: 14px;
+  --maxw: 1080px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 背景纹理（哈希网格） ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(247, 147, 26, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 147, 26, 0.028) 1px, transparent 1px);
+  background-size: 44px 44px;
+  z-index: 0;
+}
+
+main, header.site-nav, footer { position: relative; z-index: 1; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+::selection { background: var(--accent); color: #000; }
+
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- 顶部导航 ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  background: rgba(11, 14, 20, 0.82);
+  border-bottom: 1px solid var(--line-soft);
+}
+.site-nav .inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.brand:hover { text-decoration: none; }
+/* 站点标识：纯文字字标 + 通用分隔竖线，不含任何图形或第三方符号。
+   竖线为纯 CSS 装饰矩形，非标识；若要绝对零装饰，删除此块即可。 */
+.brand-rule {
+  flex: 0 0 auto;
+  width: 3px;
+  height: 26px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+/* 原文中的第三方表情/插图以文字占位，不加载也不复制外部图片 */
+.img-alt {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-faint);
+  border: 1px dashed var(--line);
+  border-radius: 5px;
+  padding: 0 5px;
+  margin: 0 2px;
+  line-height: 1.6;
+  cursor: help;
+}
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-links a {
+  color: var(--text-dim);
+  font-size: 14.5px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  transition: 0.18s;
+}
+.nav-links a:hover { color: var(--text); background: var(--panel-2); text-decoration: none; }
+.nav-links a.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---------- 移动端导航：品牌一行 + 胶囊导航横滑条 ---------- */
+@media (max-width: 760px) {
+  .m-hide { display: none; }
+  .site-nav .inner {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding: 12px 16px 0;
+  }
+  .brand { width: 100%; }
+  .nav-links {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    flex: 0 0 auto;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+  }
+  .nav-links a.active {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: 88px 0 56px; text-align: center; }
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(46px, 9vw, 84px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+}
+.hero .lede {
+  max-width: 640px;
+  margin: 26px auto 0;
+  color: var(--text-dim);
+  font-size: 17px;
+}
+.hero .meta-chips {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.chip {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: var(--bg-soft);
+}
+.chip b { color: var(--accent); font-weight: 600; }
+
+/* ---------- 分区标题 ---------- */
+.section { padding: 44px 0; }
+.section-head { margin-bottom: 26px; }
+.section-head .num {
+  font-family: var(--mono);
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.25em;
+}
+.section-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 4.4vw, 36px);
+  font-weight: 800;
+  margin-top: 6px;
+  letter-spacing: 0.04em;
+}
+.section-head p { color: var(--text-dim); margin-top: 10px; max-width: none; }
+
+/* ---------- 三大板块入口卡片 ---------- */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+@media (max-width: 820px) { .portal-grid { grid-template-columns: 1fr; } }
+.portal {
+  display: block;
+  background: linear-gradient(160deg, var(--panel), var(--bg-soft));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 24px 22px;
+  transition: 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.portal::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent 70%);
+  opacity: 0;
+  transition: 0.2s;
+}
+.portal:hover {
+  border-color: var(--accent-line);
+  transform: translateY(-3px);
+  text-decoration: none;
+}
+.portal:hover::after { opacity: 1; }
+.portal .p-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+}
+.portal h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 800;
+  margin: 10px 0 8px;
+  color: var(--text);
+}
+.portal p { color: var(--text-dim); font-size: 14.5px; line-height: 1.7; }
+.portal .p-foot {
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-faint);
+  display: flex;
+  justify-content: space-between;
+}
+.portal:hover .p-foot .go { color: var(--accent); }
+
+/* ---------- 时间线 ---------- */
+.timeline { position: relative; margin-top: 10px; padding-left: 28px; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px; top: 6px; bottom: 6px;
+  width: 1px;
+  background: linear-gradient(var(--accent-line), var(--line) 80%);
+}
+.t-item { position: relative; padding: 0 0 28px; }
+.t-item::before {
+  content: "";
+  position: absolute;
+  left: -25px; top: 8px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 10px rgba(247, 147, 26, 0.4);
+}
+.t-date {
+  font-family: var(--mono);
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.t-title { font-weight: 700; margin: 4px 0 6px; font-size: 16.5px; }
+.t-desc { color: var(--text-dim); font-size: 14.5px; max-width: 720px; }
+
+/* ---------- 名言轮播 ---------- */
+.quote-box {
+  background: linear-gradient(150deg, var(--panel), var(--bg-soft));
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 34px 36px;
+  min-height: 170px;
+}
+.quote-box .q {
+  font-family: var(--serif);
+  font-size: clamp(18px, 3vw, 23px);
+  font-weight: 700;
+  line-height: 1.85;
+}
+.quote-box .q-src {
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+/* ---------- 邮件 / 帖子卡片 ---------- */
+.mail-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+.mail-head {
+  position: relative;
+  padding: 18px 56px 14px 24px;
+  border-bottom: 1px dashed var(--line);
+  background: var(--bg-soft);
+}
+.mail-head .m-subject {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.5;
+}
+/* 固定锚点：右上角 #，点击复制该篇链接 */
+.mail-card { scroll-margin-top: 88px; }
+.card-anchor {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text-faint);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, background 0.15s, border-color 0.15s;
+}
+.mail-card:hover .card-anchor,
+.card-anchor:focus-visible { opacity: 1; }
+.card-anchor:hover { color: var(--accent); border-color: var(--line); background: var(--bg); }
+.card-anchor.copied {
+  opacity: 1;
+  color: #0b0e11;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+/* 触屏没有 hover，常显但压低存在感 */
+@media (hover: none) { .card-anchor { opacity: 0.4; } }
+/* 从固定链接进入时，目标卡高亮 */
+.mail-card:target,
+.mail-card.target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(247, 147, 26, 0.22);
+}
+.mail-card:target .card-anchor,
+.mail-card.target .card-anchor { opacity: 1; color: var(--accent); }
+
+/* 卡片标题：中文模式只显示译名，英文模式只显示原文 */
+.m-subject .t-en { display: none; }
+body[data-lang="en"] .m-subject .t-zh { display: none; }
+body[data-lang="en"] .m-subject .t-en { display: inline; }
+.mail-head .m-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+.mail-head .m-meta b { color: var(--text-dim); font-weight: 500; }
+.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  background: var(--accent-soft);
+  vertical-align: 2px;
+  margin-left: 8px;
+}
+.mail-body { padding: 22px 24px; }
+.mail-body .para { margin-bottom: 1em; color: var(--text); font-size: 15.5px; }
+.mail-body .para:last-child { margin-bottom: 0; }
+.mail-body blockquote {
+  border-left: 3px solid var(--line);
+  padding: 4px 0 4px 16px;
+  margin: 12px 0;
+  color: var(--text-dim);
+  font-size: 14.5px;
+}
+.mail-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+/* ---------- 档案卡：折叠预览 / 点击阅读全文 ---------- */
+.mail-card .mail-body {
+  position: relative;
+  max-height: 240px;
+  overflow: hidden;
+}
+/* 底部渐隐，示意「后面还有」 */
+.mail-card .mail-body::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 110px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--panel) 72%);
+  pointer-events: none;
+}
+/* 折叠时先给中文译文，展开后恢复「英文原文在上、译文在下」 */
+/* 折叠预览只显示「当前语言」的正文：
+   中文模式隐藏英文；英文模式由 body[data-lang="en"] 规则隐藏译文 */
+body:not([data-lang="en"]) .mail-card:not(.expanded):not(.no-clip) .orig-en { display: none; }
+.mail-card.expanded .mail-body,
+.mail-card.no-clip .mail-body { max-height: none; }
+.mail-card.expanded .mail-body::after,
+.mail-card.no-clip .mail-body::after { display: none; }
+/* 展开后：译文在前、英文原文在后（以虚线分隔），读起来与折叠预览连贯 */
+.mail-card.expanded .mail-body,
+.mail-card.no-clip .mail-body { display: flex; flex-direction: column; }
+.mail-card.expanded .mail-body > .m-title-zh,
+.mail-card.no-clip .mail-body > .m-title-zh { order: 0; }
+.mail-card.expanded .mail-body > .trans-zh,
+.mail-card.no-clip .mail-body > .trans-zh { order: 1; }
+.mail-card.expanded .mail-body > .orig-en,
+.mail-card.no-clip .mail-body > .orig-en {
+  order: 2;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+.mail-card.expanded .mail-body > .orig-en::before,
+.mail-card.no-clip .mail-body > .orig-en::before {
+  content: "EN 原文";
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+  margin-bottom: 12px;
+}
+
+.mail-card .expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 24px 20px;
+  padding: 7px 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.16s;
+}
+.mail-card .expand-btn:hover { background: rgba(247, 147, 26, 0.2); }
+.mail-card.expanded .expand-btn {
+  color: var(--text-dim);
+  background: var(--bg-soft);
+  border-color: var(--line);
+}
+.mail-card.no-clip .expand-btn { display: none; }
+/* 测量态：临时完全展开，用于判断内容是否真的需要折叠 */
+.mail-card.measuring .mail-body { max-height: none; }
+.mail-card.measuring .mail-body::after { display: none; }
+.mail-card.measuring .orig-en { display: block; }
+
+.mail-src {
+  padding: 12px 24px;
+  border-top: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+.mail-src a { color: var(--text-dim); text-decoration: underline dotted; }
+.mail-src a:hover { color: var(--accent); }
+
+/* 中文译文区块 */
+.trans-zh {
+  border-top: 1px dashed var(--line);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.trans-zh .para { color: var(--text-dim); }
+/* 中文模式下译文紧贴卡片头，避免与头部虚线叠成两条 */
+body:not([data-lang="en"]) .mail-body > .orig-en + .trans-zh {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* ---------- 筛选器 ---------- */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.filter-btn {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.filter-btn:hover { color: var(--text); border-color: var(--text-faint); }
+.filter-btn.active { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+
+/* ---------- 白皮书 ---------- */
+.wp-layout { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; }
+.wp-toc {
+  font-size: 14px;
+}
+/* 仅桌面端吸顶；移动端必须 static，否则滚动时会盖住正文 */
+@media (min-width: 861px) {
+  .wp-toc { position: sticky; top: 88px; }
+}
+@media (max-width: 860px) {
+  .wp-layout { grid-template-columns: 1fr; gap: 18px; }
+  .wp-toc { display: none; }
+}
+/* 移动端折叠目录 */
+.wp-toc-mobile { display: none; }
+@media (max-width: 860px) {
+  .wp-toc-mobile {
+    display: block;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0 16px;
+    margin-bottom: 4px;
+  }
+  .wp-toc-mobile summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 14px 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+  .wp-toc-mobile summary::-webkit-details-marker { display: none; }
+  .wp-toc-mobile summary::before { content: "☰  "; }
+  .wp-toc-mobile[open] summary { border-bottom: 1px dashed var(--line); margin-bottom: 8px; }
+  .wp-toc-mobile a {
+    display: block;
+    color: var(--text-dim);
+    padding: 7px 0 7px 12px;
+    border-left: 2px solid var(--line-soft);
+    font-size: 14px;
+  }
+  .wp-toc-mobile a.active { color: var(--accent); border-left-color: var(--accent); }
+  .wp-toc-mobile .toc-links { padding-bottom: 10px; }
+}
+/* 锚点跳转时给吸顶导航留出空间 */
+section[id], .abstract[id] { scroll-margin-top: 84px; }
+.wp-toc .toc-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--text-faint);
+  margin-bottom: 12px;
+}
+.wp-toc a {
+  display: block;
+  color: var(--text-dim);
+  padding: 6px 0 6px 14px;
+  border-left: 2px solid var(--line-soft);
+  transition: 0.15s;
+  line-height: 1.5;
+}
+.wp-toc a:hover { color: var(--accent); text-decoration: none; }
+.wp-toc a.active { color: var(--accent); border-left-color: var(--accent); }
+.wp-doc {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 44px 46px;
+}
+@media (max-width: 640px) { .wp-doc { padding: 26px 20px; } }
+.wp-doc .wp-title {
+  font-family: var(--serif);
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+.wp-doc .wp-author { text-align: center; margin-top: 10px; color: var(--text-faint); font-family: var(--mono); font-size: 13px; }
+.wp-doc section { margin-top: 40px; }
+.wp-doc h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 14px;
+  letter-spacing: 0.03em;
+}
+.wp-doc p { margin-bottom: 1em; font-size: 15.5px; color: var(--text); }
+.wp-doc .abstract {
+  margin: 34px 0 8px;
+  padding: 22px 24px;
+  background: var(--bg-soft);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  font-size: 14.5px;
+  color: var(--text-dim);
+}
+.wp-doc .abstract b { color: var(--accent); display: block; margin-bottom: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.2em; }
+
+/* ---------- 信息卡 ---------- */
+.info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 760px) { .info-grid { grid-template-columns: 1fr; } }
+.info-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.info-card h4 { font-family: var(--serif); font-size: 16.5px; margin-bottom: 8px; color: var(--text); }
+.info-card p { color: var(--text-dim); font-size: 14px; }
+
+/* ---------- 佚名之谜 ---------- */
+.mystery {
+  background: linear-gradient(140deg, var(--panel), var(--bg-soft) 70%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 36px;
+}
+.mystery h3 { font-family: var(--serif); font-size: 24px; font-weight: 800; margin-bottom: 14px; }
+.mystery p { color: var(--text-dim); max-width: none; margin-bottom: 0.9em; font-size: 15px; }
+
+/* ---------- 页脚 ---------- */
+footer.site-footer {
+  margin-top: 70px;
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  padding: 40px 0 34px;
+}
+footer .f-grid { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+footer .f-note { color: var(--text-faint); font-size: 13px; margin-top: 8px; line-height: 1.7; }
+footer .disclaimer {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: var(--text-faint);
+  line-height: 1.8;
+}
+footer .disclaimer b { color: var(--accent); }
+
+/* ---------- 回到顶部 ---------- */
+#toTop {
+  position: fixed;
+  right: 26px; bottom: 30px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--accent);
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s;
+  z-index: 60;
+}
+#toTop.show { opacity: 1; pointer-events: auto; }
+#toTop:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+
+/* ---------- 阅读语言：中文 / English（默认中文，互斥显示） ---------- */
+/* 默认即中文：未设置 data-lang 时也不出现中英混排 */
+body:not([data-lang="en"]) .orig-en { display: none; }
+body[data-lang="en"] .trans-zh,
+body[data-lang="en"] .m-title-zh { display: none; }
+
+/* 英文模式下，英文即主文，去掉「EN 原文」分隔线 */
+body[data-lang="en"] .mail-card.expanded .mail-body > .orig-en,
+body[data-lang="en"] .mail-card.no-clip .mail-body > .orig-en {
+  order: 0;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+body[data-lang="en"] .mail-body > .orig-en::before { display: none !important; }
+
+/* 语言切换控件（实际控件由 i18n.js 生成，类名为 .lang-global / .lg-btn） */
+.pager-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.pager-btn:hover { color: var(--accent); border-color: var(--accent-line); }
+.pager-btn:disabled { cursor: default; opacity: 0.4; }
+
+/* ---------- 存档提示 ---------- */
+.archive-note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 26px;
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.75;
+}
+.archive-note .icon { font-size: 18px; line-height: 1.4; }
+
+.m-title-zh {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--text-faint);
+  font-family: var(--sans);
+}
+.m-title-zh::before { content: "▸ "; color: var(--accent); }
+
+/* ---------- 档案页搜索与分页 ---------- */
+.archive-controls {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.search-input {
+  flex: 1;
+  min-width: 240px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: var(--sans);
+  padding: 10px 16px;
+  outline: none;
+  transition: 0.15s;
+}
+.search-input:focus { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search-input::placeholder { color: var(--text-faint); }
+.count-note {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-faint);
+  margin-bottom: 18px;
+}
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+
+/* SNI 原文排版元素 */
+.mail-body .post { line-height: 1.8; }
+.mail-body .quoteheader { font-size: 12.5px; color: var(--text-faint); font-family: var(--mono); margin-top: 10px; }
+.mail-body .quote {
+  border-left: 3px solid var(--line);
+  background: var(--bg-soft);
+  padding: 10px 16px;
+  margin: 6px 0 14px;
+  color: var(--text-dim);
+  font-size: 14px;
+  border-radius: 0 8px 8px 0;
+}
+.mail-body .codeheader { font-size: 12px; color: var(--text-faint); font-family: var(--mono); margin-top: 10px; }
+.mail-body .code {
+  background: #0a0d13;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text);
+  overflow-x: auto;
+  white-space: pre;
+}
+.mail-body .userimg { max-width: 100%; border-radius: 8px; }
+.mail-body .orig-en a { word-break: break-all; }
+.trans-zh .note {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--accent-soft);
+  border: 1px dashed var(--accent-line);
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--line-soft);
+  margin: 36px 0;
+}
+
+/* ---------- 版权与许可说明 ---------- */
+.license-note {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--text-faint);
+}
+.license-note b { color: var(--text-dim); }
+.license-note a {
+  color: var(--text-dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.license-note a:hover { color: var(--accent); }
+
+/* ---------- 联系与纠错（投诉可达） ---------- */
+.contact-line {
+  margin-top: 10px;
+  padding-top: 10px;
+  padding-right: 46px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--text-faint);
+}
+.contact-line b { color: var(--text-dim); }
+.contact-line a {
+  color: var(--text-dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.contact-line a:hover { color: var(--accent); }
+
+/* ---------- 编者按（非原文说明） ---------- */
+.editor-note {
+  border-left: 3px solid var(--accent-line);
+  background: var(--bg-soft);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text-dim);
+}
+.editor-note .en-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.editor-note p { margin-bottom: 10px; }
+.editor-note p:last-child { margin-bottom: 0; }
+.editor-note b { color: var(--text); }
+.editor-note .dim { color: var(--text-faint); font-size: 13px; }
+
+/* ---------- 私信补遗标签与行内等宽 ---------- */
+.tag-private {
+  color: #7cb0ff;
+  border-color: rgba(124, 176, 255, 0.38);
+  background: rgba(124, 176, 255, 0.12);
+}
+.mono {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--text-dim);
+  word-break: break-all;
+}
+
+/* ---------- 移动端：搜索 / 年份 / 语言各占一行 ---------- */
+@media (max-width: 560px) {
+  .archive-controls { gap: 10px; }
+  .archive-controls .search-input { flex: 1 0 100%; min-width: 0; }
+  .archive-controls .filter-bar {
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .archive-controls .filter-bar::-webkit-scrollbar { display: none; }
+  .archive-controls .filter-btn { flex: 0 0 auto; }
+}
+
+/* ============================================================
+   双语站点（中文 / English）
+   ============================================================ */
+
+/* ---------- 导航栏语言开关 ---------- */
+.nav-links { margin-left: auto; }
+.lang-global {
+  display: inline-flex;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+.lg-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  background: transparent;
+  border: none;
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.lg-btn + .lg-btn { border-left: 1px solid var(--line); }
+.lg-btn:hover { color: var(--accent); }
+/* 选中态用淡橙底 + 橙字，与页头标识拉开层级 */
+.lg-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+/* 英文模式下品牌字距收紧，避免长名挤压导航 */
+body[data-lang="en"] .brand { font-size: 16.5px; letter-spacing: 0.02em; }
+
+
+/* ---------- 白皮书双语正文 ---------- */
+.wp-lang-block { display: block; }
+body:not([data-lang="en"]) #wpEn { display: none; }
+body[data-lang="en"] #wpZh { display: none; }
+
+#wpEn p { font-size: 15.5px; line-height: 1.85; color: var(--text); margin-bottom: 1em; }
+#wpEn h3 { margin-top: 40px; }
+#wpEn pre {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  margin: 14px 0 20px;
+}
+#wpEn ol { padding-left: 22px; margin: 10px 0 24px; }
+#wpEn li { margin-bottom: 9px; font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+#wpEn li em { color: var(--text); }
+#wpEn sup { font-size: 0.72em; color: var(--accent); }
+#wpEn a { word-break: break-word; }
+
+/* ---------- 移动端：语言开关固定在品牌行右侧 ---------- */
+@media (max-width: 760px) {
+  .site-nav .inner { position: relative; }
+  .brand { padding-right: 92px; }
+  .lang-global {
+    position: absolute;
+    top: 13px;
+    right: 16px;
+    margin: 0;
+  }
+  .lg-btn { padding: 6px 11px; }
+}
+
+/* 白皮书：防止长英文/代码块把 grid 撑破视口 */
+.wp-layout > * { min-width: 0; }
+.wp-doc { min-width: 0; overflow-wrap: break-word; }
+#wpEn, #wpZh { min-width: 0; max-width: 100%; }
+#wpEn pre { max-width: 100%; }
+#wpEn p, #wpEn li { overflow-wrap: break-word; }
+
+/* 英文模式下元信息标签与值之间留一个空格 */
+body[data-lang="en"] .m-meta > span > span[data-i18n^="meta."] { margin-right: 5px; }
+body[data-lang="en"] .mail-src > span[data-i18n="src.source"] { margin-right: 5px; }
+
+/* ---------- 白皮书英文版：公式排版（替代原 LaTeX） ---------- */
+#wpEn .eq {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 16px 0 22px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 2;
+  color: var(--text-dim);
+  overflow-x: auto;
+}
+#wpEn .eq i { color: var(--text); font-style: italic; }
+#wpEn .eq sup, #wpEn .eq sub { font-size: 0.72em; }
+#wpEn .eq-defs div { white-space: normal; }
+#wpEn .eq-center { text-align: center; }
+#wpEn .eq-brace {
+  font-size: 34px;
+  line-height: 0.9;
+  vertical-align: middle;
+  margin: 0 8px 0 6px;
+  color: var(--accent);
+}
+#wpEn .eq-cases {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  vertical-align: middle;
+  text-align: left;
+}
+#wpEn .eq-cases-inline {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  vertical-align: middle;
+  text-align: left;
+  margin-left: 2px;
+}
+
+/* 版权块右侧留白，避开右下角固定的「回到顶部」按钮 */
+.license-note { padding-right: 46px; }
+
+/* 英文大标题字符更多：按视口收紧字号与字距，去掉外部字体后仍保持单行 */
+body[data-lang="en"] .hero h1 {
+  font-size: clamp(24px, 7.6vw, 84px);
+  letter-spacing: 0.04em;
+}
+
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+</head>
+<body data-title-en="Satoshi Nakamoto Archive · zhongbencong.com" data-desc-en="A public archive of Satoshi Nakamoto: early emails, BitcoinTalk forum posts and the Bitcoin whitepaper. Non-commercial, no advertising.">
+
+<header class="site-nav">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span data-i18n-html="brand">中本聪档案</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active" data-i18n="nav.home">首页</a>
+      <a href="emails.html" data-i18n="nav.emails">邮件记录</a>
+      <a href="posts.html" data-i18n="nav.posts">论坛言论</a>
+      <a href="whitepaper.html" data-i18n="nav.whitepaper">比特币白皮书</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1 data-i18n="home.hero.name">中本聪</h1>
+      <p class="lede" data-i18n="home.hero.lede">
+        他给世界留下了一篇九页的白皮书、数百封邮件与论坛发言，以及一个运行至今无人能撼动的
+        点对点电子现金系统——然后消失了。本站整理其全部公开文字遗产，供研究查阅。
+      </p>
+      <div class="meta-chips">
+        <span class="chip" data-i18n-html="home.chip1"><b>2008.10.31</b>　首次公开发表白皮书</span>
+        <span class="chip" data-i18n-html="home.chip2"><b>2009.01.03</b>　挖出创世区块</span>
+        <span class="chip" data-i18n-html="home.chip3"><b>2010.12.12</b>　发布最后一帖后隐退</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三大板块 -->
+  <section class="section">
+    <div class="container">
+      <div class="portal-grid">
+        <a class="portal" href="emails.html">
+          <div class="p-num" data-i18n="num.doc1">档案 01 / 邮件列表</div>
+          <h3 data-i18n="home.p1.title">早期邮件记录</h3>
+          <p data-i18n="home.p1.desc">2008–2010 年间在 metzdowd 密码学邮件列表、bitcoin-list 与 P2P Foundation 的往来信件：从「Bitcoin P2P e-cash paper」的第一封信，到 v0.1 发布公告，再到关于信任与银行体系的自白。</p>
+          <div class="p-foot"><span data-i18n="home.p1.foot">44 封 · 全量收录</span><span class="go" data-i18n="home.go">进入 →</span></div>
+        </a>
+        <a class="portal" href="posts.html">
+          <div class="p-num" data-i18n="num.doc2">档案 02 / 论坛</div>
+          <h3 data-i18n="home.p2.title">Bitcointalk 论坛言论</h3>
+          <p data-i18n="home.p2.desc">中本聪在 Bitcoin 论坛（bitcointalk 前身）的全部帖子完整收录：论坛开版帖、挖矿难度讨论、可扩展性预判、托管交易设计，以及 2010 年 12 月 12 日的最后一帖。</p>
+          <div class="p-foot"><span data-i18n="home.p2.foot">543 条 · 全量收录</span><span class="go" data-i18n="home.go">进入 →</span></div>
+        </a>
+        <a class="portal" href="whitepaper.html">
+          <div class="p-num" data-i18n="num.doc3">档案 03 / 白皮书</div>
+          <h3 data-i18n="home.p3.title">比特币白皮书</h3>
+          <p data-i18n="home.p3.desc">《Bitcoin: A Peer-to-Peer Electronic Cash System》中文全译与原版对照入口。九页纸定义了时间戳服务器、工作量证明、最长链原则与激励机制，是理解一切的原点。</p>
+          <div class="p-foot"><span data-i18n="home.p3.foot">全文 9 页 · 12 节</span><span class="go" data-i18n="home.go">进入 →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 名言轮播 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="num" data-i18n="num.quotes">语录 · 原文摘录</div>
+        <h2 data-i18n="home.quotes.title">他说过的话</h2>
+        <p data-i18n="home.quotes.desc">摘自其公开邮件与论坛发言，中文为译者所译，原文均可在本站各栏目中溯源。</p>
+      </div>
+      <div class="quote-box" id="quoteBox">
+        <div class="q" id="quoteText"></div>
+        <div class="q-src" id="quoteSrc"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 佚名之谜 -->
+  <section class="section">
+    <div class="container">
+      <div class="mystery">
+        <h3 data-i18n="home.mystery.title">一个真实存在、又拒绝被找到的人</h3>
+        <p data-i18n="home.mystery.p1">2008 年 10 月 31 日，署名「Satoshi Nakamoto」的邮件出现在 metzdowd 密码学邮件列表上。此后两年多，他以极其克制的言辞完成了比特币的设计、实现、辩护与运维——写代码、回邮件、修漏洞、协调社区，然后于 2010 年 12 月悄然淡出，将源码托付给社区。</p>
+        <p data-i18n="home.mystery.p2">他的邮件和帖子不谈身份、不谈动机，几乎只谈技术与机制。正是这种「只留下作品、不留个人信息」的姿态，让「中本聪是谁」成为互联网时代最著名的悬案之一。本站无意猜测其身份，只呈现他亲自写下的文字。</p>
+        <p style="margin-top:14px"><span class="tag" data-i18n="home.mystery.tag">本站立场</span>&nbsp;<span style="color:var(--text-dim)" data-i18n="home.mystery.stance">档案存档 · 不代言 · 不炒作 · 不构成任何投资建议</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 时间线 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="num" data-i18n="num.timeline">大事记 · 2007 – 2011</div>
+        <h2 data-i18n="home.timeline.title">大事记</h2>
+      </div>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl1.date">2007 年前后</div>
+          <div class="t-title" data-i18n="home.tl1.title">白皮书成文</div>
+          <div class="t-desc" data-i18n="home.tl1.desc">中本聪自述：白皮书写作早于实现，代码开发始于 2007 年。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl2.date">2008.08.21</div>
+          <div class="t-title" data-i18n="home.tl2.title">私信 Wei Dai 与 Adam Back</div>
+          <div class="t-desc" data-i18n="home.tl2.desc">以邮件告知 b-money 提案作者 Wei Dai 与 Hashcash 发明人 Adam Back：论文引用了他们的工作，一个去中心化电子现金系统即将问世。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl3.date">2008.10.31</div>
+          <div class="t-title" data-i18n="home.tl3.title">《Bitcoin P2P e-cash paper》</div>
+          <div class="t-desc" data-i18n="home.tl3.desc">在 metzdowd 密码学邮件列表公开发表白皮书，宣告一个「完全点对点、无需可信第三方」的电子现金系统。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl4.date">2009.01.03</div>
+          <div class="t-title" data-i18n="home.tl4.title">创世区块</div>
+          <div class="t-desc" data-i18n-html="home.tl4.desc">挖出比特币创世区块（高度 0），区块中刻下当日《泰晤士报》头版标题：<i>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks</i>。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl5.date">2009.01.08</div>
+          <div class="t-title" data-i18n="home.tl5.title">Bitcoin v0.1 发布</div>
+          <div class="t-desc" data-i18n="home.tl5.desc">向密码学邮件列表发布第一个可运行客户端（Windows 版，含 C++ 源码），宣告总量 2100 万枚、每四年减半的发行规则。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl6.date">2009.11.22</div>
+          <div class="t-title" data-i18n="home.tl6.title">论坛开版</div>
+          <div class="t-desc" data-i18n="home.tl6.desc">开设 Bitcoin 官方论坛（bitcointalk 前身），将早期邮件列表讨论迁移至论坛，社区开始成型。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl7.date">2010.07 – 2010.08</div>
+          <div class="t-title" data-i18n="home.tl7.title">捍卫与运维</div>
+          <div class="t-desc" data-i18n="home.tl7.desc">回应可扩展性质疑（Visa 数据对比）、修复区块溢出漏洞、设计托管交易（Escrow），主导比特币最关键的危机处理。</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" data-i18n="home.tl8.date">2010.12.12</div>
+          <div class="t-title" data-i18n="home.tl8.title">最后一帖</div>
+          <div class="t-desc" data-i18n="home.tl8.desc">在论坛留下最后一条公开帖子后停止活动；2011 年 4 月在给开发者 Mike Hearn 的邮件中说「我已经转向别的事情了」，此后再无公开信件。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <div class="f-note" data-i18n="footer.note">资料来源：Satoshi Nakamoto Institute（satoshi.nakamotoinstitute.org）、metzdowd 密码学邮件列表、bitcoin-list、bitcointalk.org 公开存档。中文译文为站内译者所译，仅供参考，以原文为准。</div>
+      </div>
+    </div>
+    <div class="disclaimer" data-i18n-html="footer.disclaimer">
+      <b>非商用声明：</b>本网站为非营利性公开资料存档项目，不含任何广告、会员、付费或交易功能；不推荐、不引导任何虚拟货币交易或投资行为；页面内容仅为历史文献与学术研究用途，不构成任何投资建议。本声明仅描述本站的运营方式，不构成对 CC BY-SA 4.0 所授予权利的任何额外限制。
+    </div>
+    <div class="license-note" data-i18n-html="footer.license">
+      <b>版权与许可（CC BY-SA 4.0）：</b>本站收录的<b>公开</b>邮件、论坛帖与白皮书原文，整理来源为 <a href="https://satoshi.nakamotoinstitute.org/" target="_blank" rel="noopener">Satoshi Nakamoto Institute</a>，依 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" target="_blank" rel="license noopener">知识共享 署名-相同方式共享 4.0 国际许可协议</a>使用；原文作者为中本聪（Satoshi Nakamoto）。本站对内容做了重新排版、时间戳补全与中文翻译，这些新增部分同样以 CC BY-SA 4.0 发布。另有 <b>5 封私信补遗</b>，来源为 COPA v. Wright 案庭审证据、Bitcoin Magazine（2024-02-23）与公开转录存档，不在 SNI 收录内，其权利状态以各自原始出处为准，本站不对其另行主张或授予许可。部分作品可能适用其他许可，正式引用请以原始出处为准。本站为独立的第三方资料存档项目，与 Satoshi Nakamoto Institute 无隶属关系。
+    </div>
+    <div class="contact-line" data-i18n-html="footer.contact">
+      <b>联系与纠错：</b>内容授权、版权投诉或事实错误，请发邮件至 <a href="mailto:zhongbencong.com@gmail.com">zhongbencong.com@gmail.com</a>（非商用邮箱，仅处理本站内容相关事宜）。
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" title="回到顶部" data-i18n-title="toTop">↑</button>
+<script>
+/* ============================================================
+   中本聪档案 · 全站双语（中文 / English）
+   - 静态文案：元素上标 data-i18n / data-i18n-html / data-i18n-ph
+     首次切换时把中文原文存进 dataset，切回中文即还原，无需重复维护中文词典。
+   - 动态文案：SNA.t("key", {n: 3})，词典 DYN 内中英各一份。
+   - 导航栏右侧常驻「中 / EN」开关，所有页面共用。
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  /* ---------------- 英文词典（静态元素） ---------------- */
+  var EN = {
+    /* 导航 / 页脚（全站） */
+    "brand": "Satoshi Nakamoto Archive",
+    "nav.home": "Home",
+    "nav.emails": "Emails",
+    "nav.posts": "Forum Posts",
+    "nav.whitepaper": "Whitepaper",
+    "nav.whitepaper.short": "Whitepaper",
+
+    /* 栏目编号（中文模式为「档案 01 / 邮件列表」等） */
+    "num.doc1": "DOC.01 / MAILING LIST",
+    "num.doc2": "DOC.02 / FORUM",
+    "num.doc3": "DOC.03 / WHITEPAPER",
+    "num.quotes": "SELECTED WORDS",
+    "num.timeline": "TIMELINE 2007 – 2011",
+    "num.emails": "DOC.01 / MAILING LIST & EMAIL — FULL ARCHIVE",
+    "num.posts": "DOC.02 / FORUM — FULL ARCHIVE",
+    "toTop": "Back to top",
+    "anchor.copy": "Copy link to this entry",
+    "footer.note": "Sources: Satoshi Nakamoto Institute (satoshi.nakamotoinstitute.org), the metzdowd cryptography mailing list, bitcoin-list and the public bitcointalk.org archive. Chinese translations are by this site's translators, for reference only — the original text prevails.",
+    "footer.disclaimer": '<b>Non-commercial notice:</b> This is a non-profit public archive. It carries no advertising, membership, payment or trading features; it does not recommend or facilitate any cryptocurrency transaction or investment; all content is provided for historical and academic study and does not constitute investment advice. This notice describes how this site is operated only and does not impose any additional restriction on the rights granted by CC BY-SA 4.0.',
+    "footer.license": '<b>Copyright &amp; License (CC BY-SA 4.0):</b> The <b>public</b> emails, forum posts and whitepaper archived here were compiled from the <a href="https://satoshi.nakamotoinstitute.org/" target="_blank" rel="noopener">Satoshi Nakamoto Institute</a> and are used under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">Creative Commons Attribution-ShareAlike 4.0 International License</a>. The original texts are by Satoshi Nakamoto. This site has re-typeset the material, completed timestamps and added Chinese translations; those additions are likewise released under CC BY-SA 4.0. Five <b>private letters</b> are included as a supplement; they come from the evidence in COPA v. Wright, Bitcoin Magazine (23 February 2024) and public transcript archives, are not part of the SNI collection, and their rights status is governed by their respective original sources — this site neither asserts nor grants any license over them. Some works may be subject to other licenses — please cite the original source. This is an independent third-party archive, not affiliated with the Satoshi Nakamoto Institute.',
+    "footer.contact": '<b>Contact &amp; corrections:</b> For content licensing, copyright complaints or factual errors, please email <a href="mailto:zhongbencong.com@gmail.com">zhongbencong.com@gmail.com</a>. This is a non-commercial contact address, used only for matters concerning this site.',
+
+    /* 首页 */
+    "home.hero.name": "Satoshi Nakamoto",
+    "home.hero.lede": "He left the world a nine-page whitepaper, hundreds of emails and forum posts, and a peer-to-peer electronic cash system that has run for over a decade with no one able to stop it — then he disappeared. This site archives his complete public writings for study and reference.",
+    "home.chip1": "<b>2008.10.31</b>&nbsp;&nbsp;Whitepaper published",
+    "home.chip2": "<b>2009.01.03</b>&nbsp;&nbsp;Genesis block mined",
+    "home.chip3": "<b>2010.12.12</b>&nbsp;&nbsp;Final post, then gone",
+
+    "home.p1.title": "Early Emails",
+    "home.p1.desc": "Correspondence from 2008–2010 across the metzdowd cryptography mailing list, bitcoin-list and the P2P Foundation: from the first “Bitcoin P2P e-cash paper” announcement to the v0.1 release, and his reflections on trust and the banking system.",
+    "home.p1.foot": "44 emails · complete",
+    "home.p2.foot": "543 posts · complete",
+    "home.p2.title": "Bitcointalk Posts",
+    "home.p2.desc": "The complete record of Satoshi's posts on the Bitcoin forum, the predecessor of bitcointalk: the opening post, mining difficulty, early scalability estimates, escrow design, and his final post on 12 December 2010.",
+    "home.p3.title": "The Whitepaper",
+    "home.p3.desc": "“Bitcoin: A Peer-to-Peer Electronic Cash System” — the full Chinese translation alongside the original English text. Nine pages that defined the timestamp server, proof-of-work, the longest-chain rule and the incentive model.",
+    "home.p3.foot": "9 pages · 12 sections",
+    "home.go": "Enter →",
+
+    "home.quotes.title": "In his own words",
+    "home.quotes.desc": "Taken from his public emails and forum posts. Chinese renderings are by this site's translators; every original can be traced in the archive sections.",
+
+    "home.mystery.title": "A real person who refused to be found",
+    "home.mystery.p1": "On 31 October 2008 an email signed “Satoshi Nakamoto” appeared on the metzdowd cryptography mailing list. Over the next two years, in extraordinarily restrained language, he designed, implemented, defended and maintained Bitcoin — writing code, answering mail, patching bugs, coordinating a community — then quietly stepped back in December 2010 and handed the source code to that community.",
+    "home.mystery.p2": "His emails and posts never discuss who he is or why he did it; they discuss almost nothing but technology and mechanism. That stance — leave only the work, never the person — is why “who is Satoshi Nakamoto” became one of the internet's most famous unsolved questions. This site does not speculate about his identity. It only presents what he wrote.",
+    "home.mystery.tag": "Our stance",
+    "home.mystery.stance": "Archive · no advocacy · no hype · not investment advice",
+
+    "home.timeline.title": "Timeline",
+    "home.tl1.date": "Around 2007",
+    "home.tl1.title": "The whitepaper takes shape",
+    "home.tl1.desc": "By his own account, Satoshi wrote the whitepaper before the implementation; coding began in 2007.",
+    "home.tl2.date": "2008.08.21",
+    "home.tl2.title": "Letters to Wei Dai and Adam Back",
+    "home.tl2.desc": "He wrote to Wei Dai, author of the b-money proposal, and Adam Back, inventor of Hashcash, to say his paper cited their work and that a decentralised electronic cash system was about to appear.",
+    "home.tl3.date": "2008.10.31",
+    "home.tl3.title": "“Bitcoin P2P e-cash paper”",
+    "home.tl3.desc": "The whitepaper was published on the metzdowd cryptography mailing list, announcing a fully peer-to-peer electronic cash system with no trusted third party.",
+    "home.tl4.date": "2009.01.03",
+    "home.tl4.title": "The genesis block",
+    "home.tl4.desc": "Block zero was mined, carrying the day's Times headline in its coinbase: <i>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks</i>.",
+    "home.tl5.date": "2009.01.08",
+    "home.tl5.title": "Bitcoin v0.1 released",
+    "home.tl5.desc": "The first working client (Windows, with C++ source) was announced to the mailing list, together with the 21 million cap and the four-year halving schedule.",
+    "home.tl6.date": "2009.11.22",
+    "home.tl6.title": "The forum opens",
+    "home.tl6.desc": "The official Bitcoin forum — the predecessor of bitcointalk — was set up, moving early discussion off the mailing list and letting a community take shape.",
+    "home.tl7.date": "2010.07 – 2010.08",
+    "home.tl7.title": "Defence and maintenance",
+    "home.tl7.desc": "He answered scalability doubts with Visa comparisons, patched the block-size overflow bug and designed escrow transactions — handling Bitcoin's most critical early crises.",
+    "home.tl8.date": "2010.12.12",
+    "home.tl8.title": "The last post",
+    "home.tl8.desc": "After a final public post he stopped posting; in April 2011 he told developer Mike Hearn that he had “moved on to other things”, and no further public letter has appeared since.",
+
+    /* 档案页（邮件 / 论坛） */
+    "doc.emails.h2": "Early Emails",
+    "doc.emails.lede": '<b style="color:var(--accent)">Complete archive</b>: all <b style="color:var(--accent)">39</b> public emails plus <b style="color:var(--accent)">5</b> private letters — 44 texts in total, in chronological order, unabridged: the metzdowd cryptography mailing list (18), bitcoin-list (16), p2p-research (5), and the private correspondence with Adam Back and Wei Dai (2008–2009). Every email carries a Chinese translation — part human, part machine, for reference only. Cite the English original. Each card links to the Satoshi Nakamoto Institute record and the original source.',
+    "doc.posts.h2": "Bitcointalk Posts",
+    "doc.posts.lede": '<b style="color:var(--accent)">Complete archive</b>: all <b style="color:var(--accent)">543</b> posts by Satoshi, unabridged, in chronological order — 4 on the P2P Foundation (three in February 2009, plus the “I am not Dorian Nakamoto” statement of 7 March 2014) and 539 on Bitcointalk (November 2009 – December 2010), down to his final post on 12 December 2010. Each card links to the Satoshi Nakamoto Institute record and the original bitcointalk.org thread. Every post carries a Chinese translation — part human, part machine, for reference only. Cite the English original.',
+
+    "archive.note.read": '<b style="color:var(--text)">How to read:</b> the Chinese translations are part human, part machine, and for reference only — cite the English original. Quoted passages from other people appear as indented grey blocks; <code>code</code> blocks are code. Cards are collapsed to a preview by default — click <b style="color:var(--accent)">“Read more”</b> to expand. Use the <b style="color:var(--accent)">中 / EN</b> switch in the top navigation to read in Chinese only or English only — never mixed. The <b style="color:var(--accent)">#</b> at the top right of a card copies a permanent link to that entry, ready to paste into a citation.',
+    "archive.note.read.posts": '<b style="color:var(--text)">How to read:</b> quoted passages from other people appear as indented grey blocks; <code>code</code> blocks are code. Emoticons and inline images in the original posts appear as text placeholders - this site neither loads nor copies third-party images; the originals remain available via the SNI archive link on each card. The tags “Last post” / “Farewell” mark the end of his public writing. Cards are collapsed to a preview by default — click <b style="color:var(--accent)">“Read more”</b>. Use the <b style="color:var(--accent)">中 / EN</b> switch in the top navigation to read in Chinese only or English only — never mixed. The <b style="color:var(--accent)">#</b> at the top right of a card copies a permanent link to that entry.',
+    "archive.note.editor": '<div class="en-label">Note · 5 private letters</div><p>The archive below includes <b>5 private letters</b> (3 to Adam Back, 2 to Wei Dai, 2008.08–2009.01), marked “Private”. They are not part of the 39 public emails held by the Satoshi Nakamoto Institute: the three to Back were first published in February 2024 as witness evidence in <i>COPA v. Craig Wright</i> at the High Court of England and Wales; the two to Dai were released by Wei Dai himself and transcribed by Gwern Branwen. <b>The English text follows those public transcripts, unaltered</b>; the Chinese translations are by this site and for reference only.</p>',
+
+    "tag.private": "Private letter",
+    "tag.first": "First public",
+    "tag.v01": "v0.1 release",
+    "tag.long": "First long post",
+    "tag.scale": "Scalability",
+    "tag.bug": "Overflow bug",
+    "tag.final": "Farewell",
+    "tag.last": "Last post",
+    "tag.earliest": "Earliest",
+    "tag.bmoney": "b-money origin",
+    "tag.toweidai": "To b-money\'s author",
+
+    "meta.from": "From:",
+    "meta.to": "To:",
+    "meta.where": "Posted:",
+    "meta.subject": "Subject:",
+    "meta.date": "Date:",
+
+    "src.sni": "SNI record",
+    "src.orig": "Original source",
+    "src.letter": "Letter",
+    "src.source": "Source:",
+
+    "sec.cryptography": "metzdowd cryptography list",
+    "sec.bitcoin-list": "bitcoin-list",
+    "sec.p2p-research": "p2p-research forum",
+    "sec.bitcointalk": "Bitcointalk forum",
+    "sec.p2pfoundation": "P2P Foundation forum",
+
+    "archive.search.ph": "Search titles and text…",
+    "archive.filter.all": "All",
+    "archive.lang.label": "Language",
+
+    /* 白皮书 */
+    "wp.h2": "The Whitepaper",
+    "wp.lede": '“Bitcoin: A Peer-to-Peer Electronic Cash System” by Satoshi Nakamoto, published 31 October 2008. This page presents the full Chinese translation (by this site\'s translators, for study) beside the original English text — switch language with <b>中 / EN</b> in the top navigation. The original PDF is at <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">bitcoin.org/bitcoin.pdf</a>.',
+    "wp.toc.title": "CONTENTS",
+    "wp.toc.summary": "Abstract",
+    "wp.toc1": "01 · Introduction",
+    "wp.toc2": "02 · Transactions",
+    "wp.toc3": "03 · Timestamp Server",
+    "wp.toc4": "04 · Proof-of-Work",
+    "wp.toc5": "05 · Network",
+    "wp.toc6": "06 · Incentive",
+    "wp.toc7": "07 · Reclaiming Disk Space",
+    "wp.toc8": "08 · Simplified Payment Verification",
+    "wp.toc9": "09 · Combining and Splitting Value",
+    "wp.toc10": "10 · Privacy",
+    "wp.toc11": "11 · Calculations",
+    "wp.toc12": "12 · Conclusion",
+    "wp.doc.title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+    "wp.doc.author": "Satoshi Nakamoto &nbsp;／&nbsp; October 31, 2008",
+    "wp.abstract": "Abstract",
+    "wp.note": 'References, figures and appendix code are in the original PDF: <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">https://bitcoin.org/bitcoin.pdf</a> &nbsp;·&nbsp; The English text follows the original paper; the Chinese translation is for study only.',
+    "wp.mobile.toc": "Contents · 13"
+  };
+
+  /* ---------------- 动态词典（中英各一份） ---------------- */
+  var DYN = {
+    "count": { zh: "共 {n} 条结果", en: "{n} results" },
+    "empty": { zh: "没有匹配的结果，试试其他关键词。", en: "No matching entries — try another keyword." },
+    "page": { zh: "第 {a} / {b} 页　·　共 {n} 条", en: "Page {a} of {b}　·　{n} items" },
+    "kw": { zh: "（关键词：{q}）", en: " (keyword: {q})" },
+    "prev": { zh: "← 上一页", en: "← Prev" },
+    "next": { zh: "下一页 →", en: "Next →" },
+    "expand": { zh: "阅读全文", en: "Read more" },
+    "collapse": { zh: "收起", en: "Collapse" },
+    "quote": { zh: "「 {t} 」", en: "“{t}”" }
+  };
+
+  var lang = "zh";
+  var listeners = [];
+
+  function t(key, vars) {
+    var d = DYN[key];
+    var s;
+    if (d) s = lang === "en" ? d.en : d.zh;
+    else s = lang === "en" ? (EN[key] || "") : "";
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (_, k) {
+        return vars[k] != null ? vars[k] : "";
+      });
+    }
+    return s;
+  }
+
+  /* 静态元素：首轮把中文原文存进 dataset，之后按语言还原/替换 */
+  function applyStatic() {
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      if (el.dataset.zhText === undefined) el.dataset.zhText = el.textContent;
+      var key = el.getAttribute("data-i18n");
+      el.textContent = lang === "en" ? (EN[key] != null ? EN[key] : el.dataset.zhText) : el.dataset.zhText;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      if (el.dataset.zhHtml === undefined) el.dataset.zhHtml = el.innerHTML;
+      var key = el.getAttribute("data-i18n-html");
+      el.innerHTML = lang === "en" ? (EN[key] != null ? EN[key] : el.dataset.zhHtml) : el.dataset.zhHtml;
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      if (el.dataset.zhPh === undefined) el.dataset.zhPh = el.getAttribute("placeholder") || "";
+      var key = el.getAttribute("data-i18n-ph");
+      el.setAttribute("placeholder", lang === "en" ? (EN[key] != null ? EN[key] : el.dataset.zhPh) : el.dataset.zhPh);
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      if (el.dataset.zhTitle === undefined) el.dataset.zhTitle = el.getAttribute("title") || "";
+      var key = el.getAttribute("data-i18n-title");
+      el.setAttribute("title", lang === "en" ? (EN[key] != null ? EN[key] : el.dataset.zhTitle) : el.dataset.zhTitle);
+    });
+  }
+
+  /* 展开按钮上的「阅读全文 / 收起」 */
+  function applyExpandButtons() {
+    document.querySelectorAll(".mail-card").forEach(function (card) {
+      var btn = card.querySelector(".expand-btn");
+      if (!btn) return;
+      var label = btn.querySelector(".ex-label");
+      var arrow = btn.querySelector(".ex-arrow");
+      if (!label) return;
+      var open = card.classList.contains("expanded");
+      label.textContent = t(open ? "collapse" : "expand");
+      if (arrow) arrow.textContent = open ? "↑" : "↓";
+    });
+  }
+
+  function apply() {
+    document.documentElement.setAttribute("lang", lang === "en" ? "en" : "zh-CN");
+    document.body.setAttribute("data-lang", lang);
+    applyStatic();
+    applyExpandButtons();
+
+    var titleEn = document.body.getAttribute("data-title-en");
+    var descEn = document.body.getAttribute("data-desc-en");
+    if (titleEn && document.body.dataset.zhTitle === undefined) {
+      document.body.dataset.zhTitle = document.title;
+    }
+    if (descEn) {
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) {
+        if (meta.dataset.zhContent === undefined) meta.dataset.zhContent = meta.getAttribute("content") || "";
+        meta.setAttribute("content", lang === "en" ? descEn : meta.dataset.zhContent);
+      }
+    }
+    if (titleEn) document.title = lang === "en" ? titleEn : document.body.dataset.zhTitle;
+
+    listeners.forEach(function (fn) { try { fn(lang); } catch (e) {} });
+  }
+
+  function set(next) {
+    lang = next === "en" ? "en" : "zh";
+    try { localStorage.setItem("sna-lang", lang); } catch (e) {}
+    apply();
+  }
+
+  /* ---------------- 导航栏语言开关 ---------------- */
+  function buildSwitch() {
+    var inner = document.querySelector(".site-nav .inner");
+    if (!inner || inner.querySelector(".lang-global")) return;
+    var wrap = document.createElement("div");
+    wrap.className = "lang-global";
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", "Language / 语言");
+    wrap.innerHTML =
+      '<button type="button" class="lg-btn" data-lang="zh">中</button>' +
+      '<button type="button" class="lg-btn" data-lang="en">EN</button>';
+    inner.appendChild(wrap);
+    wrap.querySelectorAll(".lg-btn").forEach(function (b) {
+      b.addEventListener("click", function () { set(b.getAttribute("data-lang")); });
+    });
+  }
+
+  function syncSwitch() {
+    document.querySelectorAll(".lang-global .lg-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+  }
+
+  /* ---------------- 对外 API ---------------- */
+  window.SNA = {
+    t: t,
+    set: set,
+    get lang() { return lang; },
+    onChange: function (fn) { if (typeof fn === "function") listeners.push(fn); },
+    refresh: function () { applyExpandButtons(); syncSwitch(); }
+  };
+
+  function init() {
+    buildSwitch();
+    var saved = null;
+    try { saved = localStorage.getItem("sna-lang"); } catch (e) {}
+    lang = saved === "en" ? "en" : "zh";
+    apply();
+    syncSwitch();
+    listeners.push(syncSwitch);
+    /* 动态创建的卡片/按钮出现后再同步一次 */
+    window.addEventListener("load", function () {
+      applyExpandButtons();
+      syncSwitch();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+<script>
+/* ============================================================
+   中本聪档案 · zhongbencong.com  —  script.js
+   依赖极简，无任何第三方库（纯 Vanilla JS）
+   语言切换与文案由 i18n.js 统一负责，本文件只处理交互。
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  var SNA = window.SNA || { t: function () { return ""; }, lang: "zh", onChange: function () {} };
+
+  /* ---------- 1. 首页名言轮播 ---------- */
+  var quotes = [
+    {
+      zh: "传统货币的根本问题，在于支撑其运转所必需的那一整套「信任」。",
+      en: "The root problem with conventional currency is all the trust that's required to make it work.",
+      srcZh: "—— 2009.02.11 · P2P Foundation 首发帖",
+      srcEn: "— 11 Feb 2009 · P2P Foundation"
+    },
+    {
+      zh: "我想，这是我们第一次尝试一种去中心化的、不基于信任的系统。",
+      en: "I think this is the first time we're trying a decentralized, non-trust-based system.",
+      srcZh: "—— 2009.02.15 · P2P Foundation",
+      srcEn: "— 15 Feb 2009 · P2P Foundation"
+    },
+    {
+      zh: "趁早拿一些是划算的，万一它流行起来呢。",
+      en: "It might make sense just to get some in case it catches on.",
+      srcZh: "—— 2009.01.16 · 密码学邮件列表（流传最广的一句话）",
+      srcEn: "— 16 Jan 2009 · cryptography mailing list"
+    },
+    {
+      zh: "丢失的币只会让其余每枚币的价值略微变高。不妨把它看作是对所有人的捐赠。",
+      en: "Lost coins only make everyone else's coins worth slightly more. Think of it as a donation to everyone.",
+      srcZh: "—— 2010.06.21 · Bitcointalk 论坛",
+      srcEn: "— 21 Jun 2010 · Bitcointalk"
+    },
+    {
+      zh: "比特币的天性如此：v0.1 一经发布，核心设计就已在余下的生命周期里「板上钉钉」。",
+      en: "The nature of Bitcoin is such that once version 0.1 was released, the core design was set in stone for the rest of its lifetime.",
+      srcZh: "—— 2010.06.17 · Bitcointalk 论坛",
+      srcEn: "— 17 Jun 2010 · Bitcointalk"
+    },
+    {
+      zh: "维基解密捅了马蜂窝，而蜂群正朝我们涌来。",
+      en: "WikiLeaks has kicked the hornet's nest, and the swarm is headed towards us.",
+      srcZh: "—— 2010.12 · 论坛最后一帖",
+      srcEn: "— Dec 2010 · his final forum post"
+    }
+  ];
+
+  var quoteText = document.getElementById("quoteText");
+  var quoteSrc = document.getElementById("quoteSrc");
+  var qi = 0;
+  var quoteTimer = null;
+
+  function renderQuote() {
+    if (!quoteText || !quoteSrc) return;
+    var q = quotes[qi];
+    var isEn = document.body.getAttribute("data-lang") === "en";
+    var txt = isEn ? q.en : q.zh;
+    quoteText.textContent = isEn ? "“" + txt + "”" : "「 " + txt + " 」";
+    quoteSrc.textContent = isEn ? q.srcEn : q.srcZh;
+    quoteText.style.opacity = "1";
+  }
+
+  if (quoteText && quoteSrc) {
+    renderQuote();
+    quoteTimer = setInterval(function () {
+      qi = (qi + 1) % quotes.length;
+      renderQuote();
+    }, 6000);
+    SNA.onChange(function () { renderQuote(); });
+  }
+
+  /* ---------- 2. 白皮书目录：点击跳转 + 滚动高亮（双语） ---------- */
+  var tocLinks = document.querySelectorAll(".wp-toc a, .wp-toc-mobile a");
+  var tocObserver = null;
+
+  function tocSecId(href) {
+    return href.replace(/^#/, "");
+  }
+  function secElFor(id) {
+    var isEn = document.body.getAttribute("data-lang") === "en";
+    var scope = document.getElementById(isEn ? "wpEn" : "wpZh");
+    if (scope) return scope.querySelector("#" + (isEn ? "en-" : "") + id);
+    return document.getElementById((isEn ? "en-" : "") + id);
+  }
+
+  function setupTocObserver() {
+    if (!tocLinks.length || !("IntersectionObserver" in window)) return;
+    if (tocObserver) tocObserver.disconnect();
+    var pairs = [];
+    tocLinks.forEach(function (a) {
+      var id = tocSecId(a.getAttribute("href"));
+      var sec = secElFor(id);
+      if (sec) pairs.push({ link: a, sec: sec });
+    });
+    tocObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(function (a) { a.classList.remove("active"); });
+        var found = pairs.filter(function (p) { return p.sec === entry.target; })[0];
+        if (found) found.link.classList.add("active");
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    pairs.forEach(function (p) { tocObserver.observe(p.sec); });
+  }
+
+  if (tocLinks.length) {
+    /* 拦截点击：按当前语言跳到对应正文的锚点 */
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest(".wp-toc a, .wp-toc-mobile a") : null;
+      if (!a) return;
+      var id = tocSecId(a.getAttribute("href"));
+      var sec = secElFor(id);
+      if (!sec) return;
+      e.preventDefault();
+      var top = sec.getBoundingClientRect().top + window.pageYOffset - 76;
+      /* 白皮书很长，章节跳转用即时定位，避免长距离平滑滚动 */
+      var root = document.documentElement;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, top);
+      window.requestAnimationFrame(function () { root.style.scrollBehavior = ""; });
+      var details = a.closest("details");
+      if (details) details.removeAttribute("open");
+      /* 点击即高亮当前章节（不必等滚动监听） */
+      tocLinks.forEach(function (x) { x.classList.remove("active"); });
+      a.classList.add("active");
+    });
+    setupTocObserver();
+    SNA.onChange(function () { setupTocObserver(); });
+  }
+
+  /* ---------- 3. 档案卡：折叠预览与展开全文 ---------- */
+  var archiveCards = document.querySelectorAll(".mail-card");
+  if (archiveCards.length) {
+    window.measureArchiveCards = function () {
+      archiveCards.forEach(function (card) {
+        var body = card.querySelector(".mail-body");
+        if (!body) return;
+        if (card.offsetParent === null) return;
+        if (card.classList.contains("expanded")) return;
+        card.classList.add("measuring");
+        var fullH = body.scrollHeight;
+        card.classList.remove("measuring");
+        if (fullH <= 300) {
+          card.classList.add("no-clip");
+        } else {
+          card.classList.remove("no-clip");
+          if (!card.querySelector(".expand-btn")) {
+            var btn = document.createElement("button");
+            btn.className = "expand-btn";
+            btn.type = "button";
+            btn.setAttribute("aria-expanded", "false");
+            btn.innerHTML = '<span class="ex-label"></span><span class="ex-arrow">↓</span>';
+            btn.querySelector(".ex-label").textContent = SNA.t("expand") || "阅读全文";
+            var src = card.querySelector(".mail-src");
+            card.insertBefore(btn, src || null);
+          }
+        }
+      });
+      if (window.SNA && SNA.refresh) SNA.refresh();
+    };
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".expand-btn") : null;
+      if (!btn) return;
+      var card = btn.closest(".mail-card");
+      if (!card) return;
+      var open = card.classList.toggle("expanded");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      var label = btn.querySelector(".ex-label");
+      var arrow = btn.querySelector(".ex-arrow");
+      if (label) label.textContent = SNA.t(open ? "collapse" : "expand") || (open ? "收起" : "阅读全文");
+      if (arrow) arrow.textContent = open ? "↑" : "↓";
+      if (!open) {
+        var top = card.getBoundingClientRect().top + window.pageYOffset - 84;
+        window.scrollTo({ top: top, behavior: "smooth" });
+      }
+    });
+
+    window.addEventListener("load", function () { window.measureArchiveCards(); });
+    SNA.onChange(function () {
+      window.requestAnimationFrame(function () { window.measureArchiveCards(); });
+    });
+  }
+
+
+  /* ---------- 3.5 固定链接：右上角 # 复制本篇地址 ---------- */
+  function copyText(txt) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest(".card-anchor") : null;
+    if (!a) return;
+    e.preventDefault();
+    var id = a.getAttribute("data-cid");
+    if (!id) return;
+    try { history.replaceState(null, "", "#" + id); }
+    catch (err) { location.hash = id; }
+    copyText(location.href.split("#")[0] + "#" + id);
+    a.classList.add("copied");
+    a.textContent = "✓";
+    window.setTimeout(function () {
+      a.classList.remove("copied");
+      a.textContent = "#";
+    }, 1500);
+    if (typeof window.jumpToCard === "function") window.jumpToCard(id);
+  });
+
+  /* ---------- 4. 回到顶部 ---------- */
+  var toTop = document.getElementById("toTop");
+  if (toTop) {
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 480) toTop.classList.add("show");
+      else toTop.classList.remove("show");
+    }, { passive: true });
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
